@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#001F54" />
+  <meta property="og:title" content="RSM 2027 · Evaluación de María Alejandra" />
+  <meta property="og:description" content="Aplicativo interactivo MARELAB para evaluar las piezas y animaciones de Grok, Claude y Antigravity (sobre 100 pts, con desempate automático)." />
+  <title>RSM 2027 · Evaluación de María Alejandra</title>
+  <style>
+    :root {
+      --marelab-navy: #001F54;
+      --marelab-navy-dark: #001336;
+      --marelab-navy-light: #0A2E6E;
+      --marelab-cyan: #00D9FF;
+      --marelab-cyan-soft: #38BDF8;
+      --marelab-gold: #FFD700;
+      --marelab-gold-soft: #FCD34D;
+      --marelab-orange: #FF6B35;
+      --bg-page: #020617;
+      --bg-surface: rgba(15, 23, 42, 0.92);
+      --bg-surface-deep: rgba(2, 6, 23, 0.72);
+      --bg-card-inner: #0F172A;
+      --border-subtle: rgba(51, 65, 85, 0.75);
+      --border-dark: #1E293B;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --text-faint: #64748B;
+      --emerald-bg: rgba(16, 185, 129, 0.15);
+      --emerald-border: rgba(52, 211, 153, 0.35);
+      --emerald-text: #6EE7B7;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top right, rgba(0, 217, 255, 0.08), transparent 36%),
+        radial-gradient(circle at bottom left, rgba(255, 107, 53, 0.05), transparent 34%),
+        var(--bg-page);
+      color: #F1F5F9;
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    ::selection {
+      background: var(--marelab-cyan);
+      color: var(--marelab-navy-dark);
+    }
+
+    button, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--marelab-cyan);
+      outline-offset: 2px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 72rem;
+      margin: 0 auto;
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+    }
+
+    /* Encabezado */
+    .site-header {
+      background: linear-gradient(135deg, var(--marelab-navy-dark) 0%, var(--marelab-navy) 52%, var(--marelab-navy-light) 100%);
+      border-bottom: 1px solid rgba(0, 217, 255, 0.28);
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.45);
+      padding: 1.25rem 0;
+    }
+
+    .header-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      align-self: flex-start;
+      padding: 0.28rem 0.75rem;
+      border-radius: 9999px;
+      background: rgba(0, 217, 255, 0.14);
+      border: 1px solid rgba(0, 217, 255, 0.42);
+      color: var(--marelab-cyan);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .pulse-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 9999px;
+      background: var(--marelab-cyan);
+      flex-shrink: 0;
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.9); }
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 2rem;
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--marelab-cyan);
+    }
+
+    .hero-meta {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .hero-meta strong {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .hero-meta .gold-text {
+      color: var(--marelab-gold);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .save-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.75rem;
+      border-radius: 0.75rem;
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald-text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      transition: box-shadow 0.25s ease;
+    }
+
+    .save-badge.is-saved {
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.32);
+    }
+
+    .icon-svg {
+      width: 1rem;
+      height: 1rem;
+      flex-shrink: 0;
+    }
+
+    .icon-svg-sm {
+      width: 0.88rem;
+      height: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    .icon-svg-lg {
+      width: 1.2rem;
+      height: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.58rem 0.95rem;
+      border-radius: 0.75rem;
+      border: 1px solid transparent;
+      font-size: 0.875rem;
+      font-weight: 700;
+      line-height: 1.15;
+      transition: filter 0.15s ease, background-color 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-cyan {
+      background: var(--marelab-cyan);
+      color: var(--marelab-navy-dark);
+      box-shadow: 0 10px 20px -8px rgba(0, 217, 255, 0.35);
+    }
+
+    .btn-cyan:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-reset {
+      background: rgba(30, 41, 59, 0.88);
+      border-color: rgba(255, 107, 53, 0.45);
+      color: var(--marelab-orange);
+    }
+
+    .btn-reset:hover {
+      background: rgba(255, 107, 53, 0.14);
+    }
+
+    .btn-copy-large {
+      width: 100%;
+      padding: 0.9rem 1.45rem;
+      border-radius: 1rem;
+      background: linear-gradient(90deg, var(--marelab-cyan) 0%, var(--marelab-cyan-soft) 100%);
+      color: var(--marelab-navy-dark);
+      font-size: 0.95rem;
+      font-weight: 800;
+      box-shadow: 0 12px 24px -10px rgba(0, 217, 255, 0.38);
+    }
+
+    .btn-copy-large:hover {
+      filter: brightness(1.07);
+    }
+
+    .btn-neutral {
+      background: #1E293B;
+      color: #E2E8F0;
+      border-color: #334155;
+      font-weight: 600;
+    }
+
+    .btn-neutral:hover {
+      background: #334155;
+    }
+
+    .btn-danger {
+      background: var(--marelab-orange);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .btn-danger:hover {
+      filter: brightness(1.08);
+    }
+
+    /* Main */
+    .main-content {
+      flex: 1;
+      padding-top: 1.25rem;
+      padding-bottom: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      box-shadow: 0 18px 34px -16px rgba(0, 0, 0, 0.55);
+    }
+
+    .panel-padded {
+      padding: 0.95rem;
+    }
+
+    .panel-overflow {
+      overflow: hidden;
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .section-desc {
+      margin: 0.2rem 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .tie-notice {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      align-self: flex-start;
+      padding: 0.45rem 0.75rem;
+      border-radius: 0.75rem;
+      background: rgba(255, 107, 53, 0.14);
+      border: 1px solid rgba(255, 107, 53, 0.45);
+      color: #FF9E7A;
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .tie-notice.is-exact {
+      background: rgba(255, 215, 0, 0.12);
+      border-color: rgba(255, 107, 53, 0.65);
+      color: var(--marelab-gold);
+    }
+
+    /* Podio */
+    .podium-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+
+    .podium-card {
+      width: 100%;
+      text-align: left;
+      padding: 0.95rem;
+      border-radius: 1rem;
+      border: 1px solid rgba(51, 65, 85, 0.85);
+      background: rgba(2, 6, 23, 0.65);
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: filter 0.15s ease, transform 0.12s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .podium-card:hover {
+      filter: brightness(1.08);
+    }
+
+    .podium-card:active {
+      transform: scale(0.99);
+    }
+
+    .podium-card.is-winner {
+      border-color: var(--marelab-gold);
+      background: linear-gradient(135deg, var(--marelab-navy) 0%, #0F172A 58%, rgba(120, 53, 15, 0.35) 100%);
+      box-shadow: 0 0 0 1px rgba(255, 215, 0, 0.38), 0 12px 24px -10px rgba(255, 215, 0, 0.22);
+    }
+
+    .podium-card.is-exact-tie-first {
+      border-color: var(--marelab-orange);
+      background: linear-gradient(135deg, var(--marelab-navy) 0%, #0F172A 52%, rgba(255, 107, 53, 0.22) 100%);
+      box-shadow: 0 0 0 1px rgba(255, 215, 0, 0.45), 0 12px 24px -10px rgba(255, 107, 53, 0.25);
+    }
+
+    .podium-card.is-exact-tie-other {
+      border-color: rgba(255, 107, 53, 0.6);
+      background: linear-gradient(135deg, rgba(0, 31, 84, 0.5) 0%, rgba(2, 6, 23, 0.85) 100%);
+    }
+
+    .podium-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .podium-rank {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .podium-rank.is-gold {
+      color: var(--marelab-gold);
+    }
+
+    .podium-rank.is-tie {
+      color: #FFAE8A;
+    }
+
+    .podium-card.is-exact-tie-first .podium-rank.is-tie {
+      color: var(--marelab-gold);
+    }
+
+    .podium-name {
+      margin-top: 0.2rem;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+
+    .podium-score-wrap {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .podium-score {
+      font-size: 1.8rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--marelab-cyan);
+    }
+
+    .podium-score.is-gold {
+      color: var(--marelab-gold);
+    }
+
+    .podium-score-unit {
+      margin-top: 0.18rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 0.6rem;
+      border-radius: 9999px;
+      background: #1E293B;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 0.28s ease;
+    }
+
+    .progress-fill.is-gold {
+      background: linear-gradient(90deg, var(--marelab-gold), var(--marelab-gold-soft));
+    }
+
+    .progress-fill.is-tie {
+      background: linear-gradient(90deg, var(--marelab-gold), var(--marelab-orange));
+    }
+
+    .progress-fill.is-cyan {
+      background: linear-gradient(90deg, var(--marelab-cyan), var(--marelab-cyan-soft));
+    }
+
+    .progress-fill.is-slate {
+      background: #94A3B8;
+    }
+
+    .podium-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .podium-foot strong {
+      color: #E2E8F0;
+      font-weight: 700;
+    }
+
+    /* Pestañas */
+    .tabs-bar {
+      background: rgba(0, 19, 54, 0.88);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.65rem 0.6rem 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.35rem;
+    }
+
+    .tab-btn {
+      min-width: 0;
+      min-height: 48px;
+      padding: 0.55rem 0.35rem;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      border-radius: 0.75rem 0.75rem 0 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: #FFFFFF;
+    }
+
+    .tab-btn.is-active {
+      background: var(--bg-card-inner);
+      color: var(--marelab-cyan);
+      border-bottom-color: var(--marelab-cyan);
+    }
+
+    .tab-name {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tab-score {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.12rem 0.45rem;
+      border-radius: 9999px;
+      background: #1E293B;
+      color: #E2E8F0;
+    }
+
+    .tab-btn.is-active .tab-score {
+      background: rgba(0, 217, 255, 0.16);
+      color: var(--marelab-cyan);
+    }
+
+    /* Editor de IA activa */
+    .editor-body {
+      padding: 0.65rem 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .editor-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 0 0.25rem 0.95rem;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .editor-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .editor-help {
+      margin: 0.25rem 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .editor-help strong {
+      color: #E2E8F0;
+    }
+
+    .editor-help .cyan-strong {
+      color: var(--marelab-cyan);
+    }
+
+    .editor-hint {
+      margin: 0.22rem 0 0;
+      font-size: 0.74rem;
+      color: var(--marelab-cyan-soft);
+    }
+
+    .total-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      align-self: flex-start;
+      padding: 0.55rem 0.95rem;
+      border-radius: 0.9rem;
+      background: rgba(0, 31, 84, 0.72);
+      border: 1px solid rgba(0, 217, 255, 0.35);
+    }
+
+    .total-pill-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .total-pill-value {
+      font-size: 1.7rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--marelab-cyan);
+    }
+
+    .total-pill-max {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Criterios */
+    .criteria-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .criterion-card {
+      border-radius: 1rem;
+      background: var(--bg-surface-deep);
+      border: 1px solid var(--border-dark);
+      padding: 0.7rem 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .criterion-top {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      padding: 0 0.2rem;
+    }
+
+    .criterion-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .criterion-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .criterion-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 0.45rem;
+      background: var(--marelab-navy);
+      border: 1px solid rgba(0, 217, 255, 0.42);
+      color: var(--marelab-cyan);
+      font-size: 0.75rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .criterion-title {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .chip-weight {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.14rem 0.5rem;
+      border-radius: 9999px;
+      background: #1E293B;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .chip-tiebreak {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 0.14rem 0.5rem;
+      border-radius: 9999px;
+      background: rgba(255, 215, 0, 0.14);
+      border: 1px solid rgba(255, 215, 0, 0.42);
+      color: var(--marelab-gold);
+      white-space: nowrap;
+    }
+
+    .criterion-desc {
+      margin: 0;
+      font-size: 0.76rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    .criterion-score-box {
+      align-self: flex-start;
+      padding: 0.35rem 0.7rem;
+      border-radius: 0.7rem;
+      background: var(--bg-card-inner);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+      flex-shrink: 0;
+    }
+
+    .criterion-score-val {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--marelab-cyan);
+      line-height: 1.1;
+    }
+
+    .criterion-score-unit {
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    /* Botones de calificación 1-5 */
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.2rem;
+    }
+
+    .score-btn {
+      min-width: 0;
+      min-height: 54px;
+      padding: 0.48rem 0.05rem;
+      border-radius: 0.65rem;
+      border: 1px solid #334155;
+      background: var(--bg-card-inner);
+      color: #E2E8F0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.22rem;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease, box-shadow 0.14s ease;
+    }
+
+    .score-btn:hover {
+      border-color: rgba(0, 217, 255, 0.65);
+      background: #1E293B;
+    }
+
+    .score-btn:active {
+      transform: scale(0.96);
+    }
+
+    .score-btn.is-selected {
+      background: var(--marelab-cyan);
+      border-color: var(--marelab-cyan);
+      color: var(--marelab-navy-dark);
+      box-shadow: 0 8px 16px -6px rgba(0, 217, 255, 0.4);
+    }
+
+    .score-btn.is-selected:hover {
+      filter: brightness(1.06);
+      background: var(--marelab-cyan);
+    }
+
+    .score-num {
+      font-size: 1.05rem;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .score-label {
+      max-width: 100%;
+      font-size: 7.4px;
+      letter-spacing: -0.025em;
+      font-weight: 600;
+      line-height: 1.1;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .score-btn.is-selected .score-label {
+      font-weight: 800;
+    }
+
+    /* Notas cualitativas */
+    .note-box {
+      border-radius: 1rem;
+      background: var(--bg-surface-deep);
+      border: 1px solid var(--border-dark);
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .note-label {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .note-help {
+      margin: 0;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 5.2rem;
+      border-radius: 0.75rem;
+      background: var(--bg-card-inner);
+      border: 1px solid #334155;
+      padding: 0.65rem 0.8rem;
+      font-size: 16px;
+      line-height: 1.45;
+      color: #FFFFFF;
+      resize: vertical;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .note-textarea::placeholder {
+      color: var(--text-faint);
+    }
+
+    .note-textarea:focus {
+      outline: none;
+      border-color: var(--marelab-cyan);
+      box-shadow: 0 0 0 2px rgba(0, 217, 255, 0.3);
+    }
+
+    /* Tabla comparativa */
+    .table-head-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-dark);
+    }
+
+    .summary-table {
+      width: 100%;
+      min-width: 540px;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .summary-table thead tr {
+      background: rgba(0, 31, 84, 0.88);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #E2E8F0;
+    }
+
+    .summary-table th,
+    .summary-table td {
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--border-dark);
+      font-size: 0.84rem;
+    }
+
+    .summary-table th {
+      font-weight: 700;
+    }
+
+    .summary-table .col-center {
+      text-align: center;
+    }
+
+    .summary-table tbody tr:hover {
+      background: rgba(30, 41, 59, 0.45);
+    }
+
+    .summary-table tbody td.criterion-cell {
+      color: #E2E8F0;
+      font-weight: 600;
+    }
+
+    .summary-table .max-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .summary-table .val-zero {
+      color: var(--text-faint);
+      font-weight: 600;
+    }
+
+    .summary-table .val-pos {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .summary-table tfoot tr {
+      background: var(--marelab-navy-dark);
+      color: #FFFFFF;
+      font-weight: 800;
+    }
+
+    .summary-table tfoot td {
+      border-bottom: 0;
+      padding: 0.82rem 0.85rem;
+    }
+
+    .summary-table tfoot td.col-center {
+      color: var(--marelab-cyan);
+    }
+
+    /* Botón inferior */
+    .bottom-cta {
+      display: flex;
+      justify-content: center;
+      padding: 0.25rem 0 0.75rem;
+    }
+
+    /* Pie */
+    .site-footer {
+      border-top: 1px solid rgba(30, 41, 59, 0.85);
+      padding: 1.15rem 1rem;
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--text-faint);
+    }
+
+    /* Modales */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(0, 0, 0, 0.76);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 28rem;
+      border-radius: 1rem;
+      background: #0F172A;
+      border: 1px solid #334155;
+      padding: 1.35rem;
+      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .modal-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.75rem;
+      background: rgba(255, 107, 53, 0.18);
+      border: 1px solid rgba(255, 107, 53, 0.45);
+      color: var(--marelab-orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .modal-icon.is-cyan {
+      background: rgba(0, 217, 255, 0.15);
+      border-color: rgba(0, 217, 255, 0.45);
+      color: var(--marelab-cyan);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .modal-text {
+      margin: 0.3rem 0 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      padding-top: 0.25rem;
+    }
+
+    .copy-fallback-textarea {
+      width: 100%;
+      min-height: 12rem;
+      border-radius: 0.75rem;
+      background: #020617;
+      border: 1px solid #334155;
+      padding: 0.75rem;
+      font-size: 16px;
+      line-height: 1.4;
+      color: #F8FAFC;
+      resize: vertical;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      left: 1rem;
+      z-index: 70;
+      max-width: 24rem;
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.78rem 1rem;
+      border-radius: 0.85rem;
+      background: var(--marelab-navy);
+      border: 1px solid rgba(0, 217, 255, 0.65);
+      color: #FFFFFF;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Breakpoints progresivos */
+    @media (min-width: 390px) {
+      .score-label {
+        font-size: 7.7px;
+        letter-spacing: -0.02em;
+      }
+
+      .score-grid {
+        gap: 0.25rem;
+      }
+    }
+
+    @media (min-width: 480px) {
+      .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      .panel-padded,
+      .editor-body {
+        padding: 1.15rem;
+      }
+
+      .criterion-card {
+        padding: 0.95rem;
+      }
+
+      .score-grid {
+        gap: 0.45rem;
+      }
+
+      .score-btn {
+        padding: 0.58rem 0.25rem;
+      }
+
+      .score-label {
+        font-size: 10px;
+        letter-spacing: 0;
+      }
+
+      .tab-btn {
+        flex-direction: row;
+        gap: 0.45rem;
+        font-size: 0.92rem;
+        padding: 0.72rem 0.65rem;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+
+      .site-header {
+        padding: 1.75rem 0;
+      }
+
+      .hero-title {
+        font-size: 2.35rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1.1rem;
+      }
+
+      .hero-meta {
+        font-size: 0.86rem;
+      }
+
+      .main-content {
+        padding-top: 1.75rem;
+        padding-bottom: 2.25rem;
+        gap: 1.5rem;
+      }
+
+      .panel-padded,
+      .editor-body {
+        padding: 1.5rem;
+      }
+
+      .section-head {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .editor-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .total-pill {
+        align-self: auto;
+      }
+
+      .criterion-card {
+        padding: 1.15rem 1.25rem;
+      }
+
+      .criterion-top {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+
+      .criterion-score-box {
+        text-align: right;
+        align-self: flex-start;
+      }
+
+      .score-grid {
+        gap: 0.6rem;
+      }
+
+      .score-btn {
+        min-height: 60px;
+        padding: 0.65rem 0.45rem;
+      }
+
+      .score-num {
+        font-size: 1.15rem;
+      }
+
+      .score-label {
+        font-size: 11px;
+      }
+
+      .table-head-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .tabs-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem 0;
+      }
+
+      .tab-btn {
+        padding: 0.75rem 1.4rem;
+        font-size: 0.98rem;
+      }
+
+      .btn-copy-large {
+        width: auto;
+        font-size: 1rem;
+      }
+
+      .note-textarea {
+        font-size: 0.9rem;
+      }
+
+      .toast {
+        left: auto;
+        right: 1.25rem;
+        bottom: 1.25rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .header-layout {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .podium-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Encabezado principal -->
+    <header class="site-header">
+      <div class="container">
+        <div class="header-layout">
+          <div class="brand-block">
+            <div class="brand-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>MARELAB · Reto entre IA</span>
+            </div>
+            <h1 class="hero-title">RSM 2027</h1>
+            <p class="hero-subtitle">Edición Colombia · Evaluación de María Alejandra</p>
+            <p class="hero-meta">
+              Participantes: <strong>Grok</strong>, <strong>Claude</strong> y <strong>Antigravity</strong> · Entrega: <strong class="gold-text">29 dic 2026, 11:30 p. m.</strong>
+            </p>
+          </div>
+
+          <div class="header-actions">
+            <span id="saveBadge" class="save-badge" role="status" aria-live="polite">
+              <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Guardado automático</span>
+            </span>
+            <button id="btnCopyTop" type="button" class="btn btn-cyan">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>Copiar veredicto</span>
+            </button>
+            <button id="btnResetTop" type="button" class="btn btn-reset">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              <span>Reiniciar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="container main-content">
+      <!-- Podio en tiempo real -->
+      <section class="panel panel-padded" aria-labelledby="podiumHeading">
+        <div class="section-head">
+          <div>
+            <h2 id="podiumHeading" class="section-title">
+              <span aria-hidden="true">🏆</span>
+              <span>Podio y resultados en tiempo real</span>
+            </h2>
+            <p class="section-desc">
+              Cálculo automático sobre 100 puntos con regla de desempate integrada (Fidelidad + Formato).
+            </p>
+          </div>
+          <div id="tieNotice" class="tie-notice hidden" role="status" aria-live="polite">
+            <span aria-hidden="true">⚖️</span>
+            <span id="tieNoticeText">Desempate aplicado</span>
+          </div>
+        </div>
+
+        <div id="podiumGrid" class="podium-grid"></div>
+      </section>
+
+      <!-- Evaluación por IA -->
+      <section class="panel panel-overflow" aria-label="Evaluación por participante">
+        <div class="tabs-bar" role="tablist" aria-label="Seleccionar IA para evaluar">
+          <button type="button" role="tab" id="tab-grok" aria-selected="true" aria-controls="activeAiPanel" data-tab="grok" class="tab-btn is-active">
+            <span class="tab-name">Grok</span>
+            <span id="tabScore-grok" class="tab-score tabular-nums">0/100</span>
+          </button>
+          <button type="button" role="tab" id="tab-claude" aria-selected="false" aria-controls="activeAiPanel" data-tab="claude" class="tab-btn">
+            <span class="tab-name">Claude</span>
+            <span id="tabScore-claude" class="tab-score tabular-nums">0/100</span>
+          </button>
+          <button type="button" role="tab" id="tab-antigravity" aria-selected="false" aria-controls="activeAiPanel" data-tab="antigravity" class="tab-btn">
+            <span class="tab-name">Antigravity</span>
+            <span id="tabScore-antigravity" class="tab-score tabular-nums">0/100</span>
+          </button>
+        </div>
+
+        <div id="activeAiPanel" role="tabpanel" aria-labelledby="tab-grok" class="editor-body">
+          <div class="editor-header">
+            <div>
+              <h3 id="activeAiTitle" class="editor-title">Evaluando a Grok</h3>
+              <p class="editor-help">
+                Selecciona una nota del <strong>1 (Deficiente)</strong> al <strong class="cyan-strong">5 (Sobresaliente)</strong> en cada criterio.
+              </p>
+              <p class="editor-hint">
+                Toca de nuevo la nota seleccionada para desmarcarla.
+              </p>
+            </div>
+            <div class="total-pill">
+              <span class="total-pill-label">Total</span>
+              <span id="activeAiTotal" class="total-pill-value tabular-nums">0</span>
+              <span class="total-pill-max">/ 100</span>
+            </div>
+          </div>
+
+          <div id="criteriaList" class="criteria-list"></div>
+
+          <div class="note-box">
+            <label id="activeNoteLabel" for="activeNoteInput" class="note-label">Lo mejor de Grok</label>
+            <p class="note-help">
+              Anota qué destacó de su pieza, animación o entrega para incluirlo en el veredicto final.
+            </p>
+            <textarea
+              id="activeNoteInput"
+              class="note-textarea"
+              rows="3"
+              placeholder="Escribe aquí tus observaciones..."
+            ></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabla comparativa resumen -->
+      <section class="panel panel-padded" aria-labelledby="summaryHeading">
+        <div class="table-head-row">
+          <h2 id="summaryHeading" class="section-title">Resumen comparativo por criterio</h2>
+          <span class="section-desc">Puntaje ponderado obtenido / máximo</span>
+        </div>
+        <div class="table-wrap">
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th scope="col">Criterio (Máx.)</th>
+                <th scope="col" class="col-center">Grok</th>
+                <th scope="col" class="col-center">Claude</th>
+                <th scope="col" class="col-center">Antigravity</th>
+              </tr>
+            </thead>
+            <tbody id="summaryTableBody"></tbody>
+            <tfoot>
+              <tr>
+                <td>TOTAL (100 pts)</td>
+                <td id="footTotal-grok" class="col-center tabular-nums">0 / 100</td>
+                <td id="footTotal-claude" class="col-center tabular-nums">0 / 100</td>
+                <td id="footTotal-antigravity" class="col-center tabular-nums">0 / 100</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+
+      <!-- Botón final -->
+      <div class="bottom-cta">
+        <button id="btnCopyBottom" type="button" class="btn btn-copy-large">
+          <svg class="icon-svg-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="11" height="11" rx="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span>Copiar veredicto para WhatsApp / Drive</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Pie -->
+    <footer class="site-footer">
+      MARELAB · RSM 2027 · Edición Colombia · v2 · Los datos se guardan localmente en este navegador.
+    </footer>
+  </div>
+
+  <!-- Modal de confirmación para reiniciar -->
+  <div id="resetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-icon" aria-hidden="true">⚠️</div>
+        <div>
+          <h3 id="resetModalTitle" class="modal-title">¿Reiniciar toda la evaluación?</h3>
+          <p class="modal-text">
+            Se borrarán todos los puntajes y notas guardadas para Grok, Claude y Antigravity. Esta acción no se puede deshacer.
+          </p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="btnCancelReset" type="button" class="btn btn-neutral">Cancelar</button>
+        <button id="btnConfirmReset" type="button" class="btn btn-danger">Sí, reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de respaldo para copiado manual en navegadores móviles restrictivos -->
+  <div id="copyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="copyModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-icon is-cyan" aria-hidden="true">📋</div>
+        <div>
+          <h3 id="copyModalTitle" class="modal-title">Copia el veredicto manualmente</h3>
+          <p class="modal-text">
+            Tu navegador bloqueó el copiado automático. Mantén presionado o usa el botón para seleccionar todo y copiar.
+          </p>
+        </div>
+      </div>
+      <textarea id="copyFallbackText" class="copy-fallback-textarea" readonly aria-label="Texto del veredicto para copiar"></textarea>
+      <div class="modal-actions">
+        <button id="btnSelectAllCopy" type="button" class="btn btn-cyan">Seleccionar todo</button>
+        <button id="btnCloseCopyModal" type="button" class="btn btn-neutral">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    <span id="toastIcon" aria-hidden="true">✅</span>
+    <span id="toastMessage">Acción realizada</span>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // CONFIGURACIÓN DE PARTICIPANTES, CRITERIOS Y ESCALA
+      // =========================================================================
+      const STORAGE_KEY = 'rsm2027_evaluacion_maria_v2';
+      const LEGACY_STORAGE_KEY = 'rsm2027_evaluacion_maria_v1';
+
+      const PARTICIPANTS = [
+        { id: 'grok', name: 'Grok', noteLabel: 'Lo mejor de Grok' },
+        { id: 'claude', name: 'Claude', noteLabel: 'Lo mejor de Claude' },
+        { id: 'antigravity', name: 'Antigravity', noteLabel: 'Lo mejor de Antigravity' }
+      ];
+
+      const CRITERIA = [
+        {
+          id: 'impacto',
+          number: 1,
+          title: 'Impacto visual y gancho',
+          maxPoints: 20,
+          factor: 4,
+          tieBreaker: false,
+          description: 'Atrapa la atención en los primeros 2–3 segundos. Composición limpia, buen contraste, ritmo dinámico y acabado profesional.'
+        },
+        {
+          id: 'fidelidad',
+          number: 2,
+          title: 'Fidelidad de marca y canon RSM 2027',
+          maxPoints: 20,
+          factor: 4,
+          tieBreaker: true,
+          description: 'Respeta el título RSM 2027 (Edición Colombia como subtítulo), la identidad de Marelab (colores #001F54, #00D9FF, #FFD700, #FF6B35), sus pilares (Motívate, Aprende, Recréate, Emprende) y las reglas reales de RSM.'
+        },
+        {
+          id: 'formato',
+          number: 3,
+          title: 'Formato técnico para redes: IG, TikTok, WhatsApp, YT',
+          maxPoints: 20,
+          factor: 4,
+          tieBreaker: true,
+          description: 'Video vertical 9:16 (1080×1920), MP4 (H.264/AAC), 15–30 s (máx. 60 s), menor a 16 MB, respeta zonas seguras y se entiende con y sin sonido.'
+        },
+        {
+          id: 'claridad',
+          number: 4,
+          title: 'Claridad del mensaje y lectura',
+          maxPoints: 15,
+          factor: 3,
+          tieBreaker: false,
+          description: 'Se entiende en segundos qué es RSM 2027 y por qué importa. Tipografía legible en celular y textos cortos bien jerarquizados.'
+        },
+        {
+          id: 'creatividad',
+          number: 5,
+          title: 'Creatividad y originalidad',
+          maxPoints: 10,
+          factor: 2,
+          tieBreaker: false,
+          description: 'Propone un enfoque fresco, memorable y distinto al típico video genérico de IA.'
+        },
+        {
+          id: 'orden',
+          number: 6,
+          title: 'Orden, nomenclatura y guardado dual',
+          maxPoints: 15,
+          factor: 3,
+          tieBreaker: false,
+          description: 'Entregado a tiempo (≤ 11:30 p. m.), guardado en Google Drive y GitHub, en subcarpeta propia y con nombre exacto: 2026-12-29 · RSM 2027 · [IA] · qué es · v1.'
+        }
+      ];
+
+      const SCORE_LABELS = {
+        1: 'Deficiente',
+        2: 'Básico',
+        3: 'Aceptable',
+        4: 'Muy bueno',
+        5: 'Sobresaliente'
+      };
+
+      // =========================================================================
+      // ESTADO Y PERSISTENCIA
+      // =========================================================================
+      function createEmptyState() {
+        const scores = {};
+        const notes = {};
+        PARTICIPANTS.forEach(function (p) {
+          scores[p.id] = {};
+          CRITERIA.forEach(function (c) {
+            scores[p.id][c.id] = 0; // 0 = sin evaluar
+          });
+          notes[p.id] = '';
+        });
+        return { activeTab: 'grok', scores: scores, notes: notes };
+      }
+
+      function normalizeState(parsed) {
+        const base = createEmptyState();
+        if (!parsed || typeof parsed !== 'object') return base;
+        if (parsed.activeTab && PARTICIPANTS.some(function (p) { return p.id === parsed.activeTab; })) {
+          base.activeTab = parsed.activeTab;
+        }
+        PARTICIPANTS.forEach(function (p) {
+          if (parsed.scores && parsed.scores[p.id]) {
+            CRITERIA.forEach(function (c) {
+              const val = Number(parsed.scores[p.id][c.id]);
+              if (Number.isInteger(val) && val >= 0 && val <= 5) {
+                base.scores[p.id][c.id] = val;
+              }
+            });
+          }
+          if (parsed.notes && typeof parsed.notes[p.id] === 'string') {
+            base.notes[p.id] = parsed.notes[p.id];
+          }
+        });
+        return base;
+      }
+
+      function loadState() {
+        try {
+          const rawV2 = localStorage.getItem(STORAGE_KEY);
+          if (rawV2) {
+            return normalizeState(JSON.parse(rawV2));
+          }
+          const rawV1 = localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (rawV1) {
+            const migrated = normalizeState(JSON.parse(rawV1));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+            return migrated;
+          }
+        } catch (err) {
+          return createEmptyState();
+        }
+        return createEmptyState();
+      }
+
+      let state = loadState();
+      let toastTimer = null;
+      let savePulseTimer = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const badge = document.getElementById('saveBadge');
+          if (badge) {
+            badge.classList.add('is-saved');
+            clearTimeout(savePulseTimer);
+            savePulseTimer = setTimeout(function () {
+              badge.classList.remove('is-saved');
+            }, 380);
+          }
+        } catch (err) {
+          // Ignorar si localStorage está restringido
+        }
+      }
+
+      // =========================================================================
+      // CÁLCULO DE PUNTAJES, DESEMPATE Y EMPATE EXACTO
+      // =========================================================================
+      function getCriterionPoints(participantId, criterion) {
+        const raw = state.scores[participantId][criterion.id] || 0;
+        return raw * criterion.factor;
+      }
+
+      function getTotalPoints(participantId) {
+        return CRITERIA.reduce(function (sum, c) {
+          return sum + getCriterionPoints(participantId, c);
+        }, 0);
+      }
+
+      function getTieBreakPoints(participantId) {
+        const fidelidad = (state.scores[participantId].fidelidad || 0) * 4;
+        const formato = (state.scores[participantId].formato || 0) * 4;
+        return fidelidad + formato;
+      }
+
+      function formatNamesList(names) {
+        if (names.length <= 1) return names[0] || '';
+        if (names.length === 2) return names[0] + ' y ' + names[1];
+        return names.slice(0, -1).join(', ') + ' y ' + names[names.length - 1];
+      }
+
+      function getRanking() {
+        const list = PARTICIPANTS.map(function (p, origIndex) {
+          return {
+            id: p.id,
+            name: p.name,
+            noteLabel: p.noteLabel,
+            origIndex: origIndex,
+            total: getTotalPoints(p.id),
+            tieBreak: getTieBreakPoints(p.id),
+            rank: null,
+            isExactTie: false
+          };
+        });
+
+        list.sort(function (a, b) {
+          if (b.total !== a.total) return b.total - a.total;
+          if (b.tieBreak !== a.tieBreak) return b.tieBreak - a.tieBreak;
+          return a.origIndex - b.origIndex;
+        });
+
+        const rankCounts = {};
+        for (let i = 0; i < list.length; i += 1) {
+          const item = list[i];
+          if (item.total === 0) {
+            item.rank = null;
+          } else if (
+            i > 0 &&
+            list[i - 1].total > 0 &&
+            item.total === list[i - 1].total &&
+            item.tieBreak === list[i - 1].tieBreak
+          ) {
+            item.rank = list[i - 1].rank;
+          } else {
+            item.rank = i + 1;
+          }
+          if (item.rank !== null) {
+            rankCounts[item.rank] = (rankCounts[item.rank] || 0) + 1;
+          }
+        }
+
+        list.forEach(function (item) {
+          item.isExactTie = item.rank !== null && rankCounts[item.rank] > 1;
+        });
+
+        const hasAnyScore = list.some(function (item) { return item.total > 0; });
+        const topTotal = list[0].total;
+        const tiedForFirstTotal = hasAnyScore && list.filter(function (i) { return i.total === topTotal; }).length > 1;
+        const exactTiedFirst = hasAnyScore ? list.filter(function (i) { return i.rank === 1 && i.isExactTie; }) : [];
+        const tieBreakResolvedFirst = tiedForFirstTotal && exactTiedFirst.length === 0;
+
+        // Verificar si 2.º y 3.º empatan en total (>0) y se desempatan por criterio de desempate
+        const tieBreakResolvedSecond = (
+          !tiedForFirstTotal &&
+          list.length >= 3 &&
+          list[1].total > 0 &&
+          list[1].total === list[2].total &&
+          list[1].tieBreak > list[2].tieBreak
+        );
+
+        const winnerId = (hasAnyScore && exactTiedFirst.length === 0) ? list[0].id : null;
+
+        return {
+          list: list,
+          hasAnyScore: hasAnyScore,
+          tiedForFirstTotal: tiedForFirstTotal,
+          tieBreakResolvedFirst: tieBreakResolvedFirst,
+          tieBreakResolvedSecond: tieBreakResolvedSecond,
+          exactTiedFirst: exactTiedFirst,
+          winnerId: winnerId
+        };
+      }
+
+      // =========================================================================
+      // RENDERIZADO
+      // =========================================================================
+      function renderPodium() {
+        const grid = document.getElementById('podiumGrid');
+        const tieNotice = document.getElementById('tieNotice');
+        const tieNoticeText = document.getElementById('tieNoticeText');
+        const ranking = getRanking();
+        const list = ranking.list;
+
+        tieNotice.classList.remove('is-exact');
+        if (ranking.exactTiedFirst.length > 1) {
+          tieNotice.classList.remove('hidden');
+          tieNotice.classList.add('is-exact');
+          tieNoticeText.textContent =
+            'Empate exacto #1 entre ' +
+            formatNamesList(ranking.exactTiedFirst.map(function (i) { return i.name; })) +
+            ' (' + list[0].total + ' pts y ' + list[0].tieBreak + '/40 en Fidelidad + Formato)';
+        } else if (ranking.tieBreakResolvedFirst) {
+          tieNotice.classList.remove('hidden');
+          tieNoticeText.textContent =
+            'Desempate aplicado: gana ' + list[0].name +
+            ' por Fidelidad + Formato (' + list[0].tieBreak + ' vs ' + list[1].tieBreak + ' pts)';
+        } else if (ranking.tieBreakResolvedSecond) {
+          tieNotice.classList.remove('hidden');
+          tieNoticeText.textContent =
+            'Desempate en 2.º puesto: ' + list[1].name +
+            ' supera a ' + list[2].name +
+            ' en Fidelidad + Formato (' + list[1].tieBreak + ' vs ' + list[2].tieBreak + ' pts)';
+        } else {
+          tieNotice.classList.add('hidden');
+        }
+
+        grid.innerHTML = list.map(function (item) {
+          const isWinner = item.id === ranking.winnerId;
+          const isExactFirst = item.rank === 1 && item.isExactTie;
+          const isExactOther = item.rank !== null && item.rank > 1 && item.isExactTie;
+          const pct = Math.min(100, Math.round(item.total));
+
+          let rankLabel = 'Sin evaluar';
+          let rankClass = '';
+          let rankIcon = '';
+          if (item.rank !== null) {
+            if (isWinner) {
+              rankLabel = 'Ganadora oficial';
+              rankClass = 'is-gold';
+              rankIcon = '<span aria-hidden="true">👑</span>';
+            } else if (item.isExactTie) {
+              rankLabel = 'Empate #' + item.rank;
+              rankClass = 'is-tie';
+              rankIcon = '<span aria-hidden="true">⚖️</span>';
+            } else {
+              rankLabel = 'Puesto #' + item.rank;
+            }
+          }
+
+          let cardClass = '';
+          if (isWinner) cardClass = 'is-winner';
+          else if (isExactFirst) cardClass = 'is-exact-tie-first';
+          else if (isExactOther) cardClass = 'is-exact-tie-other';
+
+          let barClass = 'is-slate';
+          if (isWinner) barClass = 'is-gold';
+          else if (isExactFirst || isExactOther) barClass = 'is-tie';
+          else if (item.rank === 2) barClass = 'is-cyan';
+
+          const scoreClass = isWinner ? 'is-gold' : '';
+
+          return (
+            '<button type="button" data-select-ai="' + item.id + '" class="podium-card ' + cardClass + '">' +
+              '<div class="podium-top">' +
+                '<div>' +
+                  '<div class="podium-rank ' + rankClass + '">' + rankIcon + '<span>' + rankLabel + '</span></div>' +
+                  '<div class="podium-name">' + item.name + '</div>' +
+                '</div>' +
+                '<div class="podium-score-wrap">' +
+                  '<div class="podium-score tabular-nums ' + scoreClass + '">' + item.total + '</div>' +
+                  '<div class="podium-score-unit">/ 100 pts</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="progress-track" aria-hidden="true">' +
+                '<div class="progress-fill ' + barClass + '" style="width:' + pct + '%"></div>' +
+              '</div>' +
+              '<div class="podium-foot">' +
+                '<span>Desempate (Fidelidad+Formato):</span>' +
+                '<strong class="tabular-nums">' + item.tieBreak + ' / 40</strong>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        grid.querySelectorAll('[data-select-ai]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.activeTab = btn.dataset.selectAi;
+            saveState();
+            renderAll();
+          });
+        });
+      }
+
+      function renderTabs() {
+        PARTICIPANTS.forEach(function (p) {
+          const scoreBadge = document.getElementById('tabScore-' + p.id);
+          if (scoreBadge) {
+            scoreBadge.textContent = getTotalPoints(p.id) + '/100';
+          }
+        });
+
+        document.querySelectorAll('.tab-btn').forEach(function (btn) {
+          const isActive = btn.dataset.tab === state.activeTab;
+          btn.classList.toggle('is-active', isActive);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+
+        const panel = document.getElementById('activeAiPanel');
+        if (panel) {
+          panel.setAttribute('aria-labelledby', 'tab-' + state.activeTab);
+        }
+      }
+
+      function renderActiveAiEditor() {
+        const participant = PARTICIPANTS.find(function (p) { return p.id === state.activeTab; });
+        if (!participant) return;
+
+        document.getElementById('activeAiTitle').textContent = 'Evaluando a ' + participant.name;
+        document.getElementById('activeAiTotal').textContent = String(getTotalPoints(participant.id));
+        document.getElementById('activeNoteLabel').textContent = participant.noteLabel;
+
+        const noteInput = document.getElementById('activeNoteInput');
+        if (noteInput.value !== state.notes[participant.id]) {
+          noteInput.value = state.notes[participant.id];
+        }
+
+        const listEl = document.getElementById('criteriaList');
+        listEl.innerHTML = CRITERIA.map(function (c) {
+          const selected = state.scores[participant.id][c.id] || 0;
+          const weighted = selected * c.factor;
+
+          const buttonsHtml = [1, 2, 3, 4, 5].map(function (val) {
+            const active = selected === val;
+            return (
+              '<button type="button" ' +
+                'data-criterion="' + c.id + '" ' +
+                'data-value="' + val + '" ' +
+                'aria-pressed="' + (active ? 'true' : 'false') + '" ' +
+                'aria-label="Criterio ' + c.number + ', ' + val + ' ' + SCORE_LABELS[val] + (active ? ' (toca para desmarcar)' : '') + '" ' +
+                'class="score-btn' + (active ? ' is-selected' : '') + '">' +
+                '<span class="score-num">' + val + '</span>' +
+                '<span class="score-label">' + SCORE_LABELS[val] + '</span>' +
+              '</button>'
+            );
+          }).join('');
+
+          return (
+            '<div class="criterion-card">' +
+              '<div class="criterion-top">' +
+                '<div class="criterion-info">' +
+                  '<div class="criterion-title-row">' +
+                    '<span class="criterion-num">' + c.number + '</span>' +
+                    '<h4 class="criterion-title">' + c.title + '</h4>' +
+                    '<span class="chip-weight">' + c.maxPoints + ' pts · ×' + c.factor + '</span>' +
+                    (c.tieBreaker ? '<span class="chip-tiebreak">Desempate</span>' : '') +
+                  '</div>' +
+                  '<p class="criterion-desc">' + c.description + '</p>' +
+                '</div>' +
+                '<div class="criterion-score-box">' +
+                  '<div class="criterion-score-val tabular-nums">' + weighted + ' / ' + c.maxPoints + '</div>' +
+                  '<div class="criterion-score-unit">pts</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="score-grid">' + buttonsHtml + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        listEl.querySelectorAll('.score-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const cid = btn.dataset.criterion;
+            const val = Number(btn.dataset.value);
+            const current = state.scores[participant.id][cid] || 0;
+            // v2: volver a tocar la nota ya seleccionada la desmarca (vuelve a 0)
+            state.scores[participant.id][cid] = current === val ? 0 : val;
+            saveState();
+            renderAll();
+          });
+        });
+      }
+
+      function renderSummaryTable() {
+        const tbody = document.getElementById('summaryTableBody');
+        tbody.innerHTML = CRITERIA.map(function (c) {
+          const cells = PARTICIPANTS.map(function (p) {
+            const pts = getCriterionPoints(p.id, c);
+            return '<td class="col-center tabular-nums ' + (pts > 0 ? 'val-pos' : 'val-zero') + '">' + pts + '</td>';
+          }).join('');
+          return (
+            '<tr>' +
+              '<td class="criterion-cell">' + c.number + '. ' + c.title + ' <span class="max-hint">(' + c.maxPoints + ')</span></td>' +
+              cells +
+            '</tr>'
+          );
+        }).join('');
+
+        PARTICIPANTS.forEach(function (p) {
+          const footCell = document.getElementById('footTotal-' + p.id);
+          if (footCell) {
+            footCell.textContent = getTotalPoints(p.id) + ' / 100';
+          }
+        });
+      }
+
+      function renderAll() {
+        renderPodium();
+        renderTabs();
+        renderActiveAiEditor();
+        renderSummaryTable();
+      }
+
+      // =========================================================================
+      // MODALES, TOAST Y COPIADO DEL VEREDICTO
+      // =========================================================================
+      function showToast(message, icon) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastMessage').textContent = message;
+        document.getElementById('toastIcon').textContent = icon || '✅';
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.add('hidden');
+        }, 3000);
+      }
+
+      function syncBodyModalLock() {
+        const resetOpen = !document.getElementById('resetModal').classList.contains('hidden');
+        const copyOpen = !document.getElementById('copyModal').classList.contains('hidden');
+        document.body.classList.toggle('modal-open', resetOpen || copyOpen);
+      }
+
+      function openModal(modalEl) {
+        modalEl.classList.remove('hidden');
+        syncBodyModalLock();
+      }
+
+      function closeModal(modalEl) {
+        modalEl.classList.add('hidden');
+        syncBodyModalLock();
+      }
+
+      function buildVerdictText() {
+        const ranking = getRanking();
+        const list = ranking.list;
+        const lines = [
+          '🏆 VEREDICTO OFICIAL — RSM 2027 (Edición Colombia)',
+          'Evaluadora: María Alejandra',
+          'Reto entre IA: Grok · Claude · Antigravity',
+          'Fecha límite: 29 dic 2026, 11:30 p. m.',
+          '',
+          '📊 PODIO FINAL (sobre 100 pts)'
+        ];
+
+        list.forEach(function (item) {
+          if (item.total === 0) {
+            lines.push('• Sin evaluar · ' + item.name + ': 0 / 100 pts (Desempate Fidelidad+Formato: 0/40)');
+          } else if (item.isExactTie) {
+            lines.push('⚖️ Empate #' + item.rank + ' · ' + item.name + ': ' + item.total + ' / 100 pts (Desempate Fidelidad+Formato: ' + item.tieBreak + '/40)');
+          } else {
+            const medal = item.rank === 1 ? '🥇' : item.rank === 2 ? '🥈' : item.rank === 3 ? '🥉' : '•';
+            lines.push(medal + ' ' + item.name + ': ' + item.total + ' / 100 pts (Desempate Fidelidad+Formato: ' + item.tieBreak + '/40)');
+          }
+        });
+
+        lines.push('');
+        if (!ranking.hasAnyScore) {
+          lines.push('👑 Ganadora oficial: Pendiente de evaluación');
+        } else if (ranking.exactTiedFirst.length > 1) {
+          lines.push(
+            '⚖️ Resultado: Empate exacto #1 entre ' +
+            formatNamesList(ranking.exactTiedFirst.map(function (i) { return i.name; })) +
+            ' (' + list[0].total + ' / 100 pts; Fidelidad+Formato: ' + list[0].tieBreak + '/40)'
+          );
+        } else if (ranking.tieBreakResolvedFirst) {
+          lines.push(
+            '👑 Ganadora oficial: ' + list[0].name +
+            ' (por desempate en Fidelidad de marca + Formato técnico: ' + list[0].tieBreak + ' vs ' + list[1].tieBreak + ' pts)'
+          );
+        } else {
+          lines.push('👑 Ganadora oficial: ' + list[0].name);
+        }
+
+        lines.push('', '📋 PUNTAJES POR CRITERIO');
+        CRITERIA.forEach(function (c) {
+          lines.push(
+            c.number + '. ' + c.title + ' (' + c.maxPoints + '): ' +
+            'Grok ' + getCriterionPoints('grok', c) + ' | ' +
+            'Claude ' + getCriterionPoints('claude', c) + ' | ' +
+            'Antigravity ' + getCriterionPoints('antigravity', c)
+          );
+        });
+
+        lines.push('', '📝 NOTAS DE MARÍA ALEJANDRA');
+        PARTICIPANTS.forEach(function (p) {
+          const note = (state.notes[p.id] || '').trim() || '(Sin observaciones)';
+          lines.push('• ' + p.noteLabel + ': ' + note);
+        });
+
+        return lines.join('\n');
+      }
+
+      function openManualCopyModal(text) {
+        const copyModal = document.getElementById('copyModal');
+        const area = document.getElementById('copyFallbackText');
+        area.value = text;
+        openModal(copyModal);
+        setTimeout(function () {
+          area.focus();
+          area.select();
+          try {
+            area.setSelectionRange(0, area.value.length);
+          } catch (err) {
+            // Ignorar si setSelectionRange no está disponible
+          }
+        }, 40);
+      }
+
+      function fallbackCopy(text) {
+        let copied = false;
+        let ta = null;
+        try {
+          ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '0';
+          ta.style.left = '-9999px';
+          ta.style.fontSize = '16px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          if (typeof ta.setSelectionRange === 'function') {
+            ta.setSelectionRange(0, text.length);
+          }
+          copied = Boolean(document.execCommand && document.execCommand('copy'));
+        } catch (err) {
+          copied = false;
+        } finally {
+          if (ta && ta.parentNode) {
+            ta.parentNode.removeChild(ta);
+          }
+        }
+
+        if (copied) {
+          showToast('Veredicto copiado para WhatsApp / Drive', '📋');
+        } else {
+          openManualCopyModal(text);
+        }
+      }
+
+      function copyVerdict() {
+        const text = buildVerdictText();
+        if (navigator.clipboard && window.isSecureContext && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text)
+            .then(function () {
+              showToast('Veredicto copiado para WhatsApp / Drive', '📋');
+            })
+            .catch(function () {
+              fallbackCopy(text);
+            });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      // =========================================================================
+      // EVENTOS
+      // =========================================================================
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.activeTab = btn.dataset.tab;
+          saveState();
+          renderAll();
+        });
+      });
+
+      document.getElementById('activeNoteInput').addEventListener('input', function (e) {
+        state.notes[state.activeTab] = e.target.value;
+        saveState();
+      });
+
+      document.getElementById('btnCopyTop').addEventListener('click', copyVerdict);
+      document.getElementById('btnCopyBottom').addEventListener('click', copyVerdict);
+
+      const resetModal = document.getElementById('resetModal');
+      const copyModal = document.getElementById('copyModal');
+
+      document.getElementById('btnResetTop').addEventListener('click', function () {
+        openModal(resetModal);
+        const cancelBtn = document.getElementById('btnCancelReset');
+        if (cancelBtn) cancelBtn.focus();
+      });
+
+      document.getElementById('btnCancelReset').addEventListener('click', function () {
+        closeModal(resetModal);
+      });
+
+      document.getElementById('btnConfirmReset').addEventListener('click', function () {
+        state = createEmptyState();
+        saveState();
+        renderAll();
+        closeModal(resetModal);
+        showToast('Evaluación reiniciada', '🔄');
+      });
+
+      // Cerrar modales haciendo clic fuera del cuadro
+      resetModal.addEventListener('click', function (e) {
+        if (e.target === resetModal) {
+          closeModal(resetModal);
+        }
+      });
+
+      copyModal.addEventListener('click', function (e) {
+        if (e.target === copyModal) {
+          closeModal(copyModal);
+        }
+      });
+
+      document.getElementById('btnCloseCopyModal').addEventListener('click', function () {
+        closeModal(copyModal);
+      });
+
+      document.getElementById('btnSelectAllCopy').addEventListener('click', function () {
+        const area = document.getElementById('copyFallbackText');
+        area.focus();
+        area.select();
+        try {
+          area.setSelectionRange(0, area.value.length);
+        } catch (err) {
+          // Ignorar
+        }
+        try {
+          if (document.execCommand && document.execCommand('copy')) {
+            showToast('Veredicto copiado para WhatsApp / Drive', '📋');
+          }
+        } catch (err) {
+          // El texto queda seleccionado para copiado manual
+        }
+      });
+
+      // Cerrar modales con tecla Escape
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' || e.key === 'Esc') {
+          if (!resetModal.classList.contains('hidden')) {
+            closeModal(resetModal);
+          } else if (!copyModal.classList.contains('hidden')) {
+            closeModal(copyModal);
+          }
+        }
+      });
+
+      // Inicializar vista
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
